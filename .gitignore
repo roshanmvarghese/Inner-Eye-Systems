@@ -1,0 +1,16 @@
+# System / OS
+.DS_Store
+Thumbs.db
+*.log
+
+# Node / Build artifacts
+node_modules/
+.next/
+dist/
+
+# Exclude unrelated workspace artifacts
+src/
+supabase/
+next.config.js
+package.json
+tailwind.config.js

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#05070B" />
+  <title>Inner Eye Systems | AI CCTV, Security &amp; IT Infrastructure — Kottayam</title>
+  <meta name="description" content="Inner Eye Systems delivers 4K AI CCTV surveillance, intercoms, biometric access control, video door phones, remote gates, LED displays, and IT hardware solutions across Kottayam and Kerala." />
+
+  <link rel="icon" type="image/jpeg" href="./assets/logo.jpg" />
+
+  <!-- Preload Critical Hero Images -->
+  <link rel="preload" as="image" href="./assets/hero-camera-closeup.jpg" />
+  <link rel="preload" as="image" href="./assets/hero-camera-hud.jpg" />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: {
+              950: '#05070B',
+              900: '#0A0E17',
+              850: '#0F1522',
+              800: '#151D2E'
+            },
+            brand: {
+              400: '#38BDF8',
+              500: '#0EA5E9',
+              600: '#0284C7'
+            },
+            whatsapp: {
+              500: '#25D366',
+              600: '#1EBE5D'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom CSS Stylesheet -->
+  <link rel="stylesheet" href="./styles.css?v=20261229" />
+
+  <!-- 1. React & ReactDOM UMD -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script>window.react = window.React;</script>
+
+  <!-- 2. Framer Motion UMD -->
+  <script crossorigin src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+
+  <!-- 3. Lucide React UMD -->
+  <script crossorigin src="https://unpkg.com/lucide-react@0.344.0/dist/umd/lucide-react.js"></script>
+
+  <!-- 4. Babel Standalone -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.10/babel.min.js"></script>
+</head>
+<body class="bg-[#05070B] text-slate-100 font-sans selection:bg-sky-500/30 selection:text-sky-200 antialiased">
+
+  <div id="root"></div>
+
+  <!-- Main React Application Script (Babel Standalone) -->
+  <script type="text/babel" src="./js/App.jsx?v=20261229"></script>
+</body>
+</html>
