@@ -289,15 +289,12 @@ const HeroSection = () => {
   const stage1Opacity = useTransform ? useTransform(smoothProgress, [0, 0.28, 0.44], [1, 1, 0]) : 1;
   const stage1Y = useTransform ? useTransform(smoothProgress, [0, 0.44], [0, -32]) : 0;
 
-  // Stage 2 Capability Dock (sits cleanly at bottom so it never covers hero-camera-hud.jpg baked artwork)
-  const stage2Opacity = useTransform ? useTransform(smoothProgress, [0.54, 0.72, 1], [0, 1, 1]) : 0;
-  const stage2Y = useTransform ? useTransform(smoothProgress, [0.54, 0.76], [28, 0]) : 28;
-
-  // Scroll Cue fades out once user scrolls
-  const scrollHintOpacity = useTransform ? useTransform(smoothProgress, [0, 0.14], [1, 0]) : 1;
+  // Stage 2 Typography & Capability Dock
+  const stage2Opacity = useTransform ? useTransform(smoothProgress, [0.5, 0.68, 1], [0, 1, 1]) : 0;
+  const stage2Y = useTransform ? useTransform(smoothProgress, [0.5, 0.72], [28, 0]) : 28;
 
   return (
-    <section ref={containerRef} className="relative h-[225vh] bg-[#05070B]">
+    <section ref={containerRef} className="relative h-[220vh] bg-[#05070B]">
       <div className="sticky top-0 h-[100dvh] w-full overflow-hidden flex flex-col justify-between">
 
         {/* Layered Background Photography */}
@@ -317,64 +314,93 @@ const HeroSection = () => {
             <div className="absolute inset-0 bg-gradient-to-t from-[#05070B] via-transparent to-[#05070B]/65" />
           </motion.div>
 
-          {/* Hero Image 2: Smart Surveillance Cyber Ecosystem */}
+          {/* Hero Image 2: Modern Architectural Smart Security Ecosystem */}
           <motion.div
             style={{ opacity: img2Opacity, scale: img2Scale }}
-            className="absolute inset-0 w-full h-full will-change-transform bg-[#030A18] flex items-center justify-center pt-14 pb-28 sm:pt-16 sm:pb-32 px-2 sm:px-6"
+            className="absolute inset-0 w-full h-full will-change-transform"
           >
             <img
-              src="./assets/hero-camera-hud.jpg"
+              src="./assets/hero-ecosystem.jpg"
               alt="Inner Eye Systems Smart Protection Architecture"
-              className="w-full h-full max-w-7xl object-contain object-center rounded-2xl brightness-[0.98] contrast-[1.04]"
+              className="w-full h-full object-cover object-[74%_center] sm:object-center brightness-[0.94] contrast-[1.05]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#05070B] via-transparent to-[#05070B]/60 pointer-events-none" />
-            <div className="absolute inset-0 hero-vignette opacity-60 pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#05070B]/95 via-[#05070B]/55 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#05070B] via-transparent to-[#05070B]/55" />
           </motion.div>
 
         </div>
 
-        {/* STAGE 1 CONTENT (0% -> 44% scroll) — ZERO BUTTONS */}
-        <div className="relative z-10 flex-1 max-w-7xl mx-auto w-full px-5 sm:px-8 flex items-center pointer-events-none">
+        {/* STAGE 1 & STAGE 2 HEADLINES (CROSS-FADE IN SAME SLOT, ZERO BUTTONS) */}
+        <div className="relative z-10 flex-1 max-w-7xl mx-auto w-full px-5 sm:px-8 pointer-events-none">
+          {/* STAGE 1 CONTENT (0% -> 44% scroll) */}
           <motion.div
             style={{ opacity: stage1Opacity, y: stage1Y }}
-            className="max-w-2xl space-y-5 sm:space-y-6 pt-12 sm:pt-0"
+            className="absolute inset-y-0 left-5 right-5 sm:left-8 sm:right-8 flex items-center"
           >
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/[0.12] backdrop-blur-md">
-              <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
-              <span className="text-[11px] font-medium tracking-[0.16em] uppercase text-sky-300">
-                Optical Surveillance Engineering
-              </span>
+            <div className="max-w-2xl space-y-5 sm:space-y-6 pt-12 sm:pt-0">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/[0.12] backdrop-blur-md">
+                <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
+                <span className="text-[11px] font-medium tracking-[0.16em] uppercase text-sky-300">
+                  Optical Surveillance Engineering
+                </span>
+              </div>
+
+              <h1 className="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-extrabold tracking-[-0.03em] text-white leading-[1.04]">
+                Uncompromising{' '}
+                <span className="bg-gradient-to-r from-sky-300 via-cyan-200 to-blue-400 bg-clip-text text-transparent">
+                  Optical Vigilance.
+                </span>
+              </h1>
+
+              <p className="text-base sm:text-lg lg:text-xl text-slate-300 leading-relaxed max-w-xl">
+                Sony STARVIS™ 4K imaging, neural edge intelligence, and all-weather anodized protection — engineered for uninterrupted clarity day and night.
+              </p>
+
+              <div className="grid grid-cols-3 gap-2.5 sm:gap-4 pt-2 max-w-lg">
+                <div className="px-3 sm:px-4 py-3 rounded-2xl glass-surface">
+                  <span className="text-[10px] text-slate-400 uppercase tracking-wider block">Resolution</span>
+                  <span className="font-display font-bold text-white text-xs sm:text-sm mt-0.5 block">4K UHD • f/1.0</span>
+                </div>
+                <div className="px-3 sm:px-4 py-3 rounded-2xl glass-surface">
+                  <span className="text-[10px] text-slate-400 uppercase tracking-wider block">Night Optics</span>
+                  <span className="font-display font-bold text-sky-300 text-xs sm:text-sm mt-0.5 block">0.0005 Lux</span>
+                </div>
+                <div className="px-3 sm:px-4 py-3 rounded-2xl glass-surface">
+                  <span className="text-[10px] text-slate-400 uppercase tracking-wider block">AI Filter</span>
+                  <span className="font-display font-bold text-emerald-300 text-xs sm:text-sm mt-0.5 block">98.9% Match</span>
+                </div>
+              </div>
             </div>
+          </motion.div>
 
-            <h1 className="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-extrabold tracking-[-0.03em] text-white leading-[1.04]">
-              Uncompromising{' '}
-              <span className="bg-gradient-to-r from-sky-300 via-cyan-200 to-blue-400 bg-clip-text text-transparent">
-                Optical Vigilance.
-              </span>
-            </h1>
+          {/* STAGE 2 HEADLINE CONTENT (50% -> 100% scroll) */}
+          <motion.div
+            style={{ opacity: stage2Opacity, y: stage2Y }}
+            className="absolute inset-y-0 left-5 right-5 sm:left-8 sm:right-8 flex items-center"
+          >
+            <div className="max-w-2xl space-y-5 sm:space-y-6 pt-10 sm:pt-0">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/25 backdrop-blur-md">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                <span className="text-[11px] font-medium tracking-[0.16em] uppercase text-emerald-300">
+                  Integrated Smart Ecosystem
+                </span>
+              </div>
 
-            <p className="text-base sm:text-lg lg:text-xl text-slate-300 leading-relaxed max-w-xl">
-              Sony STARVIS™ 4K imaging, neural edge intelligence, and all-weather anodized protection — engineered for uninterrupted clarity day and night.
-            </p>
+              <h2 className="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-extrabold tracking-[-0.03em] text-white leading-[1.04]">
+                Smarter Vision.{' '}
+                <span className="bg-gradient-to-r from-sky-300 via-cyan-200 to-emerald-300 bg-clip-text text-transparent">
+                  Stronger Protection.
+                </span>
+              </h2>
 
-            <div className="grid grid-cols-3 gap-2.5 sm:gap-4 pt-2 max-w-lg">
-              <div className="px-3 sm:px-4 py-3 rounded-2xl glass-surface">
-                <span className="text-[10px] text-slate-400 uppercase tracking-wider block">Resolution</span>
-                <span className="font-display font-bold text-white text-xs sm:text-sm mt-0.5 block">4K UHD • f/1.0</span>
-              </div>
-              <div className="px-3 sm:px-4 py-3 rounded-2xl glass-surface">
-                <span className="text-[10px] text-slate-400 uppercase tracking-wider block">Night Optics</span>
-                <span className="font-display font-bold text-sky-300 text-xs sm:text-sm mt-0.5 block">0.0005 Lux</span>
-              </div>
-              <div className="px-3 sm:px-4 py-3 rounded-2xl glass-surface">
-                <span className="text-[10px] text-slate-400 uppercase tracking-wider block">AI Filter</span>
-                <span className="font-display font-bold text-emerald-300 text-xs sm:text-sm mt-0.5 block">98.9% Match</span>
-              </div>
+              <p className="text-base sm:text-lg lg:text-xl text-slate-300 leading-relaxed max-w-xl">
+                Unified CCTV, access control, intercoms, and automated perimeter gates engineered for modern homes and businesses across Kerala.
+              </p>
             </div>
           </motion.div>
         </div>
 
-        {/* STAGE 2 BOTTOM CAPABILITY BAR (54% -> 100% scroll) — ZERO BUTTONS */}
+        {/* STAGE 2 BOTTOM CAPABILITY BAR (50% -> 100% scroll) — ZERO BUTTONS */}
         <motion.div
           style={{ opacity: stage2Opacity, y: stage2Y }}
           className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-8 pb-6 sm:pb-10 pointer-events-none"
@@ -412,26 +438,13 @@ const HeroSection = () => {
 
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-xl bg-indigo-500/15 border border-indigo-400/25 flex items-center justify-center text-indigo-300 shrink-0">
-                {Cloud ? <Cloud className="w-4 h-4" /> : null}
+                {Smartphone ? <Smartphone className="w-4 h-4" /> : null}
               </div>
               <div className="min-w-0">
-                <p className="text-xs sm:text-sm font-semibold text-white truncate">Secure Storage</p>
-                <p className="text-[11px] text-slate-400 truncate">NVR + encrypted cloud</p>
+                <p className="text-xs sm:text-sm font-semibold text-white truncate">Remote Live View</p>
+                <p className="text-[11px] text-slate-400 truncate">Mobile app access</p>
               </div>
             </div>
-          </div>
-        </motion.div>
-
-        {/* SCROLL PROMPT INDICATOR (NO BUTTONS) */}
-        <motion.div
-          style={{ opacity: scrollHintOpacity }}
-          className="absolute bottom-5 inset-x-0 z-10 flex flex-col items-center justify-center gap-1.5 text-slate-300 pointer-events-none"
-        >
-          <span className="text-[11px] uppercase tracking-[0.2em] font-medium text-sky-300/90">
-            Scroll to transition
-          </span>
-          <div className="animate-bounce text-sky-400">
-            {ChevronDown ? <ChevronDown className="w-4 h-4" /> : null}
           </div>
         </motion.div>
 
@@ -1039,7 +1052,7 @@ const LiveCommandCenter = () => {
           {/* Main Video Stage */}
           <div className="relative h-[280px] sm:h-[420px] lg:h-[480px] bg-black overflow-hidden">
             <img
-              src="./assets/hero-camera-hud.jpg"
+              src="./assets/hero-ecosystem.jpg"
               alt="Simulated Surveillance Stream"
               className={`w-full h-full object-cover transition-all duration-700 ${
                 mode === 'night'
@@ -1313,13 +1326,12 @@ const IndustrySolutions = ({ onConsultService }) => {
 };
 
 // ==========================================
-// 9. SMART SYSTEM & STORAGE CALCULATOR
+// 9. SMART COVERAGE & SYSTEM CALCULATOR
 // ==========================================
 const SecurityCalculator = () => {
   const [propertyType, setPropertyType] = useState('villa');
   const [sqft, setSqft] = useState(2500);
   const [entryPoints, setEntryPoints] = useState(4);
-  const [retentionDays, setRetentionDays] = useState(30);
 
   const propertyTypes = [
     { id: 'villa', label: 'Villa / Home' },
@@ -1334,12 +1346,11 @@ const SecurityCalculator = () => {
 
     const camCount = Math.max(4, Math.min(64, baseCam));
     const nvrChannels = camCount <= 8 ? 8 : camCount <= 16 ? 16 : camCount <= 32 ? 32 : 64;
-    const storageTb = Math.max(2, Math.ceil((camCount * 0.15 * retentionDays) / 2) * 2);
 
-    return { camCount, nvrChannels, storageTb };
+    return { camCount, nvrChannels };
   };
 
-  const { camCount, nvrChannels, storageTb } = calculateSpecs();
+  const { camCount, nvrChannels } = calculateSpecs();
   const activeTypeLabel = propertyTypes.find((t) => t.id === propertyType)?.label || 'Property';
 
   const calculatorWhatsAppUrl = buildWhatsAppUrl(
@@ -1347,8 +1358,7 @@ const SecurityCalculator = () => {
       `• Property Type: ${activeTypeLabel}\n` +
       `• Coverage Area: ${sqft.toLocaleString()} sq.ft\n` +
       `• Entry / Access Points: ${entryPoints}\n` +
-      `• Backup Retention: ${retentionDays} Days\n` +
-      `• Estimated Setup: ${camCount} Cameras | ${nvrChannels}-Ch 4K NVR | ${storageTb} TB Storage\n\n` +
+      `• Estimated Setup: ${camCount} Cameras | ${nvrChannels}-Ch 4K NVR\n\n` +
       `Please share pricing and survey availability.`
   );
 
@@ -1360,7 +1370,7 @@ const SecurityCalculator = () => {
           eyebrow="Interactive Estimator"
           title="Coverage & System"
           highlight="Calculator"
-          description="Configure your property dimensions and backup retention below to estimate cameras, NVR channels, and storage — then send it straight to WhatsApp."
+          description="Configure your property dimensions below to estimate camera count and NVR channels — then send it straight to WhatsApp."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
@@ -1423,22 +1433,6 @@ const SecurityCalculator = () => {
                 className="modern-slider"
               />
             </div>
-
-            <div className="space-y-3">
-              <div className="flex justify-between items-center text-xs sm:text-sm">
-                <span className="text-slate-300 font-medium">4. Footage Retention Duration</span>
-                <span className="font-semibold text-sky-300">{retentionDays} Days</span>
-              </div>
-              <input
-                type="range"
-                min="15"
-                max="90"
-                step="15"
-                value={retentionDays}
-                onChange={(e) => setRetentionDays(Number(e.target.value))}
-                className="modern-slider"
-              />
-            </div>
           </Reveal>
 
           {/* Live Estimate Output */}
@@ -1467,14 +1461,6 @@ const SecurityCalculator = () => {
                   <span className="text-xs sm:text-sm text-slate-300">4K NVR Capacity</span>
                 </div>
                 <span className="font-display text-lg sm:text-xl font-bold text-sky-300">{nvrChannels}-Channel</span>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.07] flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  {HardDrive ? <HardDrive className="w-5 h-5 text-emerald-400" /> : null}
-                  <span className="text-xs sm:text-sm text-slate-300">Surveillance Storage</span>
-                </div>
-                <span className="font-display text-lg sm:text-xl font-bold text-emerald-300">{storageTb} TB HDD</span>
               </div>
             </div>
 
