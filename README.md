@@ -8,7 +8,7 @@ Modern, mobile-responsive web experience for **Inner Eye Systems** (Kottayam, Ke
 - **Filterable Products & Services**: All 8 core sales & service verticals with high-resolution imagery and instant WhatsApp enquiry.
 - **Interactive Hardware Anatomy & Live Command Hub**: Explore internal camera specs and test live camera modes & intrusion alert simulations.
 - **Coverage & Storage Calculator**: Real-time camera, NVR channel, and HDD storage estimator with direct WhatsApp quote submission.
-- **Direct WhatsApp Consultation (`+91 95625 40860`)**: Structured consultation drawer, sector CTAs, and calculator export straight to WhatsApp.
+- **Direct WhatsApp Consultation (`+91 91880 39031`)**: Structured consultation drawer, sector CTAs, and calculator export straight to WhatsApp.
 - **Mobile-First Responsive Design**: Dedicated mobile navigation drawer, wrapped filter pills, stacked comparison cards, and zero horizontal overflow.
 
 ## Local Preview

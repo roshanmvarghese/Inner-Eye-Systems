@@ -19,8 +19,8 @@ const {
 // ==========================================
 // GLOBAL CONFIGURATION & WHATSAPP HELPERS
 // ==========================================
-const WHATSAPP_NUMBER = '919562540860';
-const WHATSAPP_DISPLAY = '+91 95625 40860';
+const WHATSAPP_NUMBER = '919188039031';
+const WHATSAPP_DISPLAY = '+91 91880 39031';
 const OFFICE_PHONE_DISPLAY = '+91 91880 39031';
 const OFFICE_PHONE_RAW = '+919188039031';
 const CONTACT_EMAIL = 'contact@innereyesystems.com';
@@ -1614,7 +1614,7 @@ const FaqSection = () => {
     },
     {
       q: 'How do I request a consultation or site survey?',
-      a: 'Every consultation request connects directly to our team on WhatsApp (+91 95625 40860). Click any "Consult on WhatsApp" or "Enquire" button, enter your location and requirements, and your inquiry opens immediately in WhatsApp.'
+      a: 'Every consultation request connects directly to our team on WhatsApp (+91 91880 39031). Click any "Consult on WhatsApp" or "Enquire" button, enter your location and requirements, and your inquiry opens immediately in WhatsApp.'
     },
     {
       q: 'Can I monitor my cameras remotely while traveling abroad?',
@@ -2141,7 +2141,14 @@ const Footer = () => {
                   <span>WhatsApp: {WHATSAPP_DISPLAY}</span>
                 </a>
               </li>
-              <li>Office: {OFFICE_PHONE_DISPLAY}</li>
+              <li>
+                <a
+                  href={`tel:${OFFICE_PHONE_RAW}`}
+                  className="hover:text-sky-300 transition-colors"
+                >
+                  Call: {OFFICE_PHONE_DISPLAY}
+                </a>
+              </li>
               <li>Email: {CONTACT_EMAIL}</li>
               <li className="text-slate-500">Kottayam, Kerala, India</li>
             </ul>
